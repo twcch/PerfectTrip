@@ -1,0 +1,23 @@
+//修改elementUI配色主題
+@forward "element-plus/theme-chalk/src/common/var.scss" with (
+  $colors: (
+    "primary": (
+      "base": #3182ec,
+    ),
+    "success": (
+      "base": #04b362,
+    ),
+    "warning": (
+      "base": #ffb302,
+    ),
+    "danger": (
+      "base": #e26237,
+    ),
+    "error": (
+      "base": #e26237,
+    ),
+    "info": (
+      "base": #7d96a0,
+    ),
+  )
+);

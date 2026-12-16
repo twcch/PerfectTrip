@@ -1,0 +1,722 @@
+// 屬性設定區 (若是更改了html上的id屬性，這裡以及下方的id選擇器也需要同步更新)
+#weien-chat {
+  // color setting
+  --weien-chat-primary: #3182ec;
+
+  --weien-chat-bg-main: #ffffff;
+  --weien-chat-bg-list: #ffffff;
+  --weien-chat-bg-chating: #f3f3f3;
+  --weien-chat-bg-messages: transparent;
+
+  --weien-chat-user-message: #9fffb2;
+  --weien-chat-partner-message: #fff;
+
+  --weien-chat-room-card: transparent;
+  --weien-chat-room-card-hover: #bdbdbd17;
+  --weien-chat-room-card-hover-border: #a9a9a917;
+  --weien-chat-room-card-active: #bdbdbd31;
+  --weien-chat-room-card-active-border: #a9a9a931;
+
+  --weien-chat-room-card-dropdown: #6b6b6b;
+  --weien-chat-room-card-dropdown-active: #000;
+  --weien-chat-room-card-dropdown-option-bg: #ffffff;
+  --weien-chat-room-card-dropdown-left-option-size: 5em;
+  --weien-chat-room-card-dropdown-left-option-padding: 10px;
+  --weien-chat-room-card-dropdown-right-option-size: 5em;
+  --weien-chat-room-card-dropdown-right-option-padding: 10px;
+  --weien-chat-room-card-dropdown-filter-option-size: 2em;
+  --weien-chat-room-card-dropdown-filter-option-padding: 10px;
+
+  --weien-chat-unread-color: #e26237;
+  --weien-chat-unread-text: #fff;
+
+  --weien-avatar-border: #0000002a;
+  --weien-divider-color: #0000002a;
+
+  --weien-chat-scroll-bar: #c6c6c6;
+  --weien-chat-scroll-bar-hover: #adadad;
+  --weien-chat-scroll-bar-bg: transparent;
+
+  --weien-chat-text-icon: #a9a9a9;
+  --weien-chat-text-desc: #878787;
+
+  // font setting
+  color: #333;
+  font: 1em/1.4 "Microsoft Yahei", "PingFang SC", "Avenir", "Segoe UI",
+    "Hiragino Sans GB", "STHeiti", "Microsoft Sans Serif", "WenQuanYi Micro Hei",
+    sans-serif;
+
+  // layout setting (側邊欄位寬度設定)
+  .chat-list-block {
+    width: 28%;
+    min-width: 220px;
+    max-width: 320px;
+  }
+
+  .chat-show-mode-mobile {
+    &.chat-list-block {
+      width: 100%;
+      min-width: none;
+      max-width: none;
+    }
+
+    &.weien-chating-block {
+      width: 100%;
+      min-width: none;
+      max-width: none;
+    }
+
+    &.mobile-mode-display-none {
+      display: none;
+    }
+  }
+
+
+  // 滑動開關樣式
+  .chat-room-slider {
+    width: 35px;
+    height: 18px;
+    background-color: #ddd;
+    border-radius: 9px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(1px);
+    cursor: pointer;
+
+    .chat-room-slider-button {
+      width: 14px;
+      height: 14px;
+      background-color: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: left 0.3s ease;
+      cursor: pointer;
+
+      .chat-room-slider-text {
+        color: #fff;
+        font-weight: bold;
+        display: none;
+      }
+    }
+
+    &.chat-room-slider-on {
+      background-color: var(--weien-chat-primary);
+
+      .chat-room-slider-button {
+        top: 2px;
+        left: calc(100% - 16px);
+
+        .chat-room-slider-text {
+          display: inline;
+        }
+      }
+    }
+  }
+}
+
+// 請與上方的設定區同步更新id名稱
+#weien-chat {
+  line-height: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--weien-chat-bg-main);
+
+  * {
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar {
+      display: none; // Webkit 瀏覽器（如 Chrome 和 Safari）
+    }
+
+    -ms-overflow-style: none; // IE 和 Edge
+    scrollbar-width: none; // Firefox
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+
+  .weien-chating-block {
+    height: 100%;
+    overflow: hidden;
+    flex-grow: 1;
+    background-color: var(--weien-chat-bg-chating);
+
+    .weien-chating-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--weien-chat-bg-main);
+      padding: 5px 9px;
+      border-bottom: 1px solid var(--weien-divider-color);
+      box-shadow: 0 0 4px -2px var(--weien-divider-color);
+
+      .weien-chating-name-block {
+        border-radius: 7px;
+        padding: 10px 6px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+
+        .weien-chating-name {
+          font-size: 1.1em;
+          letter-spacing: 1px;
+          font-weight: bold;
+        }
+
+        .weien-chating-participants {
+          font-weight: bold;
+          font-size: 0.95em;
+          margin-left: 2px;
+          margin-right: -2px;
+        }
+
+        &:hover {
+          background-color: var(--weien-chat-room-card-active);
+        }
+      }
+
+      .weien-notif-icon {
+        margin-left: 3px;
+        font-size: 1.1em;
+        color: var(--weien-chat-text-icon);
+        cursor: pointer;
+      }
+
+      .chat-room-dropdown {
+        margin-right: 8px;
+
+        .chat-room-dropdown-options-block {
+          width: var(--weien-chat-room-card-dropdown-right-option-size);
+          padding: var(--weien-chat-room-card-dropdown-right-option-padding);
+          right: -5px;
+        }
+      }
+    }
+
+    .weien-messages-list {
+      background-color: var(--weien-chat-bg-messages);
+      padding-right: 5px;
+
+
+      .weien-message-date-tag {
+        text-align: center;
+        margin: 28px 0;
+
+        span {
+          opacity: 0.65;
+          line-height: 1;
+          font-size: 0.9em;
+          padding: 6px 12px;
+          border-radius: calc(1em + 3px);
+          background-color: var(--weien-chat-bg-main);
+          box-shadow: 0 1px 3px -1px #00000030;
+        }
+
+      }
+
+      .weien-message-card {
+        position: relative;
+        line-height: 1.35;
+        margin: 10px 20px;
+        display: flex;
+        align-items: flex-end;
+
+        .chat-room-avatar {
+          display: none;
+          position: absolute;
+        }
+
+        .weien-message {
+          position: relative;
+          max-width: 45%;
+          background-color: var(--weien-chat-partner-message);
+          padding: 10px 15px;
+          border-radius: 15px;
+          box-shadow: 0 1px 4px -1px #00000030;
+
+          p {
+            white-space: pre-wrap
+          }
+        }
+
+        .weien-message-state {
+          padding: 0 10px;
+          color: var(--weien-chat-text-desc);
+
+          .weien-message-state-read {
+            font-size: 0.75em;
+          }
+
+          .weien-message-state-time {
+            font-size: 0.85em;
+            margin-top: 2px;
+          }
+        }
+
+        &.weien-message-left {
+          &.weien-header-message {
+            .chat-room-avatar {
+              top: 0;
+              display: block;
+
+              .weien-message-sender-name {
+                width: 20em;
+                position: absolute;
+                top: 1px;
+                left: calc(100% + 12px);
+              }
+            }
+
+            .weien-message {
+              margin-top: 26px;
+              border-top-left-radius: 0;
+
+              &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -10px;
+                width: 0;
+                height: 0;
+                border-top: 10px solid var(--weien-chat-partner-message);
+                border-right: 10px solid var(--weien-chat-partner-message);
+                border-bottom: 10px solid transparent;
+                border-left: 10px solid transparent;
+              }
+            }
+
+          }
+
+          .weien-message {
+            margin-left: 55px;
+          }
+        }
+
+        &.weien-message-right {
+          justify-content: flex-end;
+          flex-direction: row-reverse;
+
+          &.weien-header-message {
+            margin-top: 20px;
+            border-top-right-radius: 0;
+
+            .weien-message::after {
+              content: '';
+              position: absolute;
+              top: 0;
+              right: -10px;
+              width: 0;
+              height: 0;
+              border-top: 10px solid var(--weien-chat-user-message);
+              border-left: 10px solid var(--weien-chat-user-message);
+              border-bottom: 10px solid transparent;
+              border-right: 10px solid transparent;
+            }
+          }
+
+          .weien-message-state {
+            margin-left: auto;
+
+            .weien-message-state-read {
+              text-align: end;
+            }
+          }
+
+          .weien-message {
+            max-width: 55%;
+            background-color: var(--weien-chat-user-message);
+          }
+        }
+      }
+    }
+
+    .weien-chating-input-block {
+      border-top: 1px solid var(--weien-divider-color);
+      background-color: var(--weien-chat-bg-main);
+
+      .weien-message-input {
+        border: none;
+        resize: none;
+        outline: none;
+        line-height: 1.3;
+        font-size: 1.05em;
+        padding: 5px 8px;
+        width: 100%;
+        height: 5.2em;
+      }
+
+      .weien-chating-input-bar {
+        font-size: 1.3em;
+        padding: 5px 12px 8px 9px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .weien-input-options {
+          display: flex;
+          align-items: center;
+
+          .weien-input-option {
+            margin-left: 5px;
+            cursor: pointer;
+
+            &:first-child {
+              margin: 0;
+            }
+
+            &:hover {
+              color: var(--weien-chat-primary);
+            }
+          }
+        }
+
+        .weien-input-send-message {
+          color: var(--weien-chat-text-desc);
+
+          &.weien-input-send-message-active {
+            cursor: pointer;
+            color: var(--weien-chat-primary);
+          }
+        }
+      }
+    }
+  }
+
+  .weien-chat-scroll {
+    height: 0;
+    position: relative;
+    overflow: hidden;
+
+
+    .weien-chat-scroll-content {
+      height: 100%;
+      overflow-y: scroll;
+    }
+
+
+    .weien-chat-scroll-bar {
+      opacity: 0;
+      transition: opacity 0.15s cubic-bezier(0.0, 0, 0.2, 1);
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--weien-chat-scroll-bar-bg);
+      width: 8px;
+
+      .weien-chat-scroll-thumb {
+        min-height: 10px;
+        background: var(--weien-chat-scroll-bar);
+        border-radius: 3px;
+        margin: 1px;
+        width: 6px;
+        position: absolute;
+        cursor: pointer;
+      }
+
+      .weien-chat-scroll-thumb:hover {
+        background: var(--weien-chat-scroll-bar-hover);
+      }
+
+      &.on-scroll {
+        opacity: 1;
+
+        .weien-chat-scroll-thumb {
+          background: var(--weien-chat-scroll-bar-hover);
+        }
+      }
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .chat-room-dropdown {
+    position: relative;
+    margin-left: 3px;
+    color: var(--weien-chat-room-card-dropdown);
+    cursor: pointer;
+
+    .chat-room-dropdown-options-icon :hover {
+      color: #000;
+    }
+
+    .chat-room-dropdown-options-block {
+      cursor: auto;
+      display: none;
+      position: absolute;
+      box-sizing: content-box;
+      font-size: 1.05em;
+      min-width: 3em;
+      background-color: var(--weien-chat-room-card-dropdown-option-bg);
+      box-shadow: 0 2px 4px -1px #00000020;
+      border: 1px solid #00000010;
+      border-radius: 10px;
+      z-index: 1;
+
+      .chat-room-dropdown-option {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 13px;
+
+        .chat-room-dropdown-option-text {
+          display: flex;
+          align-items: center;
+          line-height: 1;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        &:hover {
+          color: var(--weien-chat-primary);
+        }
+      }
+
+      &:hover {
+        display: block;
+      }
+    }
+  }
+
+  .dropdown-display-block {
+    display: block !important;
+  }
+
+  .chat-room-avatar {
+    position: relative;
+    width: 41px;
+    height: 41px;
+    border: 1px solid var(--weien-avatar-border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 12px;
+
+    background-color: var(--weien-avatar-border);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    .chat-room-avatar-pinned {
+      position: absolute;
+      background-color: var(--weien-chat-primary);
+      border-radius: 50%;
+      right: -5px;
+      bottom: -5px;
+
+      .pinned-icon {
+        padding: 1px;
+        line-height: 1;
+        color: #fff;
+        transform: scale(0.7);
+      }
+    }
+  }
+
+  .chat-list-block {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--weien-chat-bg-list);
+
+    .chat-list-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5px 0 10px;
+      margin: 12px 0 6px;
+
+      .chat-room-filter-selected {
+        display: flex;
+        align-items: center;
+
+        &:hover {
+          color: var(--weien-chat-primary);
+        }
+      }
+
+      .chat-room-filter-input {
+        outline: none;
+        width: calc(100% - 3.5em - 8px);
+        padding: 5px 3px;
+        border: 1px solid var(--weien-chat-text-desc);
+        border-radius: 3px;
+
+        &.filter-input-focus {
+          width: 100%;
+          margin-right: 5px;
+        }
+
+        &:focus {
+          outline: 1px solid var(--weien-chat-primary);
+          border: 1px solid var(--weien-chat-primary);
+        }
+      }
+
+      .chat-room-filter {
+        width: 3.5em;
+        margin-left: 8px;
+
+        &.filter-input-focus {
+          display: none;
+        }
+
+        .chat-room-dropdown-options-block {
+          top: calc(100% + 10px);
+          right: 0;
+          min-width: 0;
+          width: var(--weien-chat-room-card-dropdown-filter-option-size);
+          padding: var(--weien-chat-room-card-dropdown-filter-option-padding);
+
+          &:hover {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .chat-room-list {
+      width: 100%;
+
+      .chat-room-card {
+        width: 100%;
+        height: 75px;
+        padding: 0 15px 0 10px;
+        display: flex;
+        align-items: center;
+        background-color: var(--weien-chat-room-card);
+
+        .chat-room-overview {
+          width: calc(100% - 54px);
+          flex-grow: 1;
+
+          .chat-room-icon-block,
+          .chat-messages-preview,
+          .chat-room-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          }
+
+          .chat-room-header {
+            padding-top: 5px;
+          }
+
+          .chat-messages-preview {
+            margin-top: 7px;
+            height: 1.35em;
+          }
+
+          .chat-room-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+
+          .chat-room-participants {
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-top: 1px;
+            margin-left: 5px;
+          }
+
+          .chat-room-date {
+            flex-shrink: 0;
+            font-size: 0.95em;
+          }
+
+          .chat-room-details {
+            line-height: 1.35;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+
+          .pinned-icon {
+            font-size: 1.15em;
+            line-height: 1;
+            margin-right: 5px;
+            color: var(--weien-chat-text-icon);
+          }
+
+          .unread-count {
+            line-height: 1;
+            padding: 0 0.43em;
+            height: 1.3em;
+            box-sizing: content-box;
+            border: 1px solid var(--weien-chat-unread-text);
+            border-radius: 0.65em;
+            background-color: var(--weien-chat-unread-color);
+            color: var(--weien-chat-unread-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            span {
+              font-size: 0.8em;
+            }
+          }
+
+          .chat-room-dropdown {
+            display: none;
+
+            .chat-room-dropdown-options-block {
+              right: -3px;
+            }
+          }
+        }
+
+        .chat-room-dropdown {
+          .chat-room-dropdown-options-block {
+            padding: var(--weien-chat-room-card-dropdown-left-option-padding);
+            width: var(--weien-chat-room-card-dropdown-left-option-size);
+          }
+        }
+
+        &:hover {
+          border-top: 1px solid var(--weien-chat-room-card-hover-border);
+          border-bottom: 1px solid var(--weien-chat-room-card-hover-border);
+          background-color: var(--weien-chat-room-card-hover);
+
+          .chat-room-dropdown {
+            display: block;
+          }
+        }
+      }
+
+      .active-chat {
+        border-top: 1px solid var(--weien-chat-room-card-active-border);
+        border-bottom: 1px solid var(--weien-chat-room-card-active-border);
+        background-color: var(--weien-chat-room-card-active) !important;
+      }
+    }
+  }
+
+  .vertical-divider {
+    width: 1px;
+    flex-shrink: 0;
+    background-color: var(--weien-divider-color);
+  }
+}

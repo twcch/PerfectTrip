@@ -1,0 +1,69 @@
+# 機密設定（資料庫、Redis 與 TapPay 金鑰）
+db.properties
+
+# 後台匯出的客戶資料
+/server/src/main/resources/users.xlsx
+
+# 作業系統
+.DS_Store
+
+# Log
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 前端
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+*.tsbuildinfo
+/client/cypress/videos/
+/client/cypress/screenshots/
+
+# 後端
+/server/HELP.md
+target/
+build/
+!/server/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+**/.vscode/*
+!/client/.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/server/nbproject/private/
+/server/nbbuild/
+/server/nbdist/
+/server/.nb-gradle/
+
+# 其他編輯器
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

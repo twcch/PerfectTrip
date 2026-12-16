@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: perfecttrip-server
+
+  config:
+    import: classpath:db.properties
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+
+  datasource:
+    url: ${db.url}
+    username: ${db.username}
+    password: ${db.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  jackson:
+    default-property-inclusion: non_null
+
+  data:
+    redis:
+      password: ${redis.cluster.password}
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+      sentinel:
+        master: redis-master
+        nodes: ${redis.cluster.node}
+        password: ${redis.cluster.password}
+
+  mvc:
+    view:
+      suffix: .jsp
+
+logging:
+  file:
+    name: logs/my.log
+  level:
+#    root: INFO
+    idv.tia201.g1: DEBUG
+#  pattern:
+#    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+server:
+  servlet:
+    encoding:
+      force: true
+      enabled: true
+      charset: UTF-8
